@@ -1,11 +1,13 @@
 -- F1. Lệnh CREATE TABLE employees (xem đề). Chỉ tạo bảng employees, không sửa bảng có sẵn.
-create table employees (
-    id  BIGINT AUTO_INCREMENT PRIMARY KEY,
-    full_name varchar(100) not null ,
-    email  varchar(150) not null ,
-    role enum('CASHIER' 'MANAGER' 'TECHNICIAN'),
-    room_id int,
-    salary bigint not null check (salary>4000000),
-    hired_at DATE default current_timestamp
+CREATE TABLE employees (
+    id        BIGINT AUTO_INCREMENT PRIMARY KEY,
+    full_name VARCHAR(100) NOT NULL,
+    email     VARCHAR(150) NOT NULL UNIQUE,
+    role      VARCHAR(20)  NOT NULL,
+    room_id   BIGINT,
+    salary    BIGINT       NOT NULL,
+    hired_at  DATE         NOT NULL DEFAULT CURRENT_DATE,
+    CONSTRAINT fk_employees_room   FOREIGN KEY (room_id) REFERENCES rooms (id),
+    CONSTRAINT ck_employees_role   CHECK (role IN ('CASHIER', 'MANAGER', 'TECHNICIAN')),
+    CONSTRAINT ck_employees_salary CHECK (salary >= 4000000)
 );
-
